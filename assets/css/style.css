@@ -218,7 +218,7 @@ svg {
   inset-block-start: -22%;
   inset-inline-end: -14%;
   background: radial-gradient(circle, var(--glow-a) 0%, transparent 62%);
-  animation: breathe 34s ease-in-out infinite alternate;
+  animation: breathe 30s ease-in-out infinite alternate;
 }
 
 .bg__glow--b {
@@ -229,7 +229,7 @@ svg {
   inset-block-end: -26%;
   inset-inline-start: -20%;
   background: radial-gradient(circle, var(--glow-b) 0%, transparent 64%);
-  animation: breathe 42s ease-in-out infinite alternate-reverse;
+  animation: breathe 38s ease-in-out infinite alternate-reverse;
 }
 
 .bg__glow--c {
@@ -240,7 +240,7 @@ svg {
   inset-block-start: 44%;
   inset-inline-end: 8%;
   background: radial-gradient(circle, var(--glow-c) 0%, transparent 66%);
-  animation: breathe 50s ease-in-out infinite alternate;
+  animation: breathe 44s ease-in-out infinite alternate;
 }
 
 @keyframes breathe {
@@ -248,7 +248,7 @@ svg {
     transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    transform: translate3d(6%, -7%, 0) scale(1.13);
+    transform: translate3d(8%, -9%, 0) scale(1.16);
   }
 }
 
@@ -2035,16 +2035,16 @@ html[lang="ar"] .contact__label {
   height: 128%;
   background: radial-gradient(42% 46% at 50% 50%, var(--glow-a) 0%, transparent 68%);
   opacity: 0.5;
-  animation: sheenDrift 62s ease-in-out infinite alternate;
+  animation: sheenDrift 54s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 @keyframes sheenDrift {
   from {
-    transform: translate3d(-5%, 1%, 0) scale(1);
+    transform: translate3d(-7%, 2%, 0) scale(1);
   }
   to {
-    transform: translate3d(5%, -3%, 0) scale(1.09);
+    transform: translate3d(7%, -4%, 0) scale(1.12);
   }
 }
 
