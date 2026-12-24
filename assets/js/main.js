@@ -3,6 +3,7 @@
 (function () {
   "use strict";
 
+  window.__mp = true;
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var narrow = window.matchMedia("(max-width: 760px)");
