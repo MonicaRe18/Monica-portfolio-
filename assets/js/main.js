@@ -1,5 +1,5 @@
 /* Theme, mobile menu, filters, copy, scroll reveal, counters, light parallax.
-   No dependencies. Everything motion-related respects prefers-reduced-motion. */
+   No dependencies. Motion runs for everyone; prefers-reduced-motion only softens it. */
 (function () {
   "use strict";
 
@@ -126,7 +126,7 @@
     });
   }
 
-  if (!("IntersectionObserver" in window) || reduce.matches) {
+  if (!("IntersectionObserver" in window)) {
     showAll();
   } else {
     var revealObserver = new IntersectionObserver(
@@ -164,11 +164,11 @@
   function runCounter(el) {
     var target = parseFloat(el.getAttribute("data-count"));
     var suffix = el.getAttribute("data-suffix") || "";
-    if (reduce.matches || isNaN(target)) {
+    if (isNaN(target)) {
       el.textContent = String(target) + suffix;
       return;
     }
-    var duration = 1400;
+    var duration = reduce.matches ? 2200 : 1400;
     var start = null;
     function step(now) {
       if (start === null) start = now;
@@ -181,7 +181,7 @@
   }
 
   if (counters.length) {
-    if (!("IntersectionObserver" in window) || reduce.matches) {
+    if (!("IntersectionObserver" in window)) {
       counters.forEach(runCounter);
     } else {
       var countObserver = new IntersectionObserver(
@@ -261,7 +261,7 @@
 
   /* ---------- code terminal typing ---------- */
   var term = document.querySelector("[data-term]");
-  if (term && !reduce.matches) {
+  if (term) {
     var termCode = term.querySelector("[data-term-code]");
     var termFile = term.querySelector("[data-term-file]");
     var termDataEl = term.querySelector("[data-term-data]");
@@ -360,26 +360,6 @@
         run();
       }
 
-      // a visitor who flips reduced-motion on mid-visit gets the finished snippet instead
-      var stopTyping = function () {
-        if (!reduce.matches) return;
-        window.clearTimeout(timer);
-        termCode.innerHTML = snippets[0].lines
-          .map(function (tokens) {
-            return (
-              '<span class="term__line">' +
-              tokens
-                .map(function (token) {
-                  return '<span class="tk tk--' + token.c + '">' + token.t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</span>";
-                })
-                .join("") +
-              "</span>"
-            );
-          })
-          .join("");
-      };
-      if (reduce.addEventListener) reduce.addEventListener("change", stopTyping);
-      else if (reduce.addListener) reduce.addListener(stopTyping);
     }
   }
 
