@@ -1979,6 +1979,42 @@ html[lang="ar"] .contact__label {
   margin: 0;
 }
 
+
+/* hero portrait - real photo cut-out */
+.hero__art--photo {
+  width: min(40vw, 520px);
+  height: auto;
+  inset-block: 0;
+  inset-block-end: -7%;
+  inset-inline-end: calc((100% - 100vw) / 2 - 44px);
+  margin-block: 0;
+  transform: translate3d(calc(var(--px, 0) * 0.55px), calc(var(--py, 0) * 0.55px), 0);
+}
+
+.hero__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 30px 70px rgba(0, 0, 0, 0.5));
+}
+
+@media (max-width: 900px) {
+  .hero__art--photo {
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    order: 2;
+    width: min(74vw, 350px);
+    margin: 0.5rem auto 0;
+    transform: none;
+    transition: none;
+  }
+
+  .hero__photo {
+    filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.45));
+  }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1000px) {
