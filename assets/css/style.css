@@ -2071,7 +2071,7 @@ html[lang="ar"] .contact__label {
 }
 
 @media (max-width: 900px) {
-  .bg__dot:nth-child(n + 5) {
+  .bg__dot:nth-child(n + 10) {
     display: none;
   }
 }
