@@ -853,7 +853,7 @@ html[dir="rtl"] .btn--primary:hover svg {
 }
 
 .figure__tint {
-  animation: figHue 26s linear infinite;
+  animation: figHue 5s ease-in-out infinite alternate;
 }
 
 .figure__img {
@@ -902,11 +902,11 @@ html[dir="rtl"] .btn--primary:hover svg {
 }
 
 @keyframes figHue {
-  0% {
-    filter: hue-rotate(0deg);
+  from {
+    filter: hue-rotate(-16deg) saturate(1.06);
   }
-  100% {
-    filter: hue-rotate(26deg);
+  to {
+    filter: hue-rotate(54deg) saturate(1.14);
   }
 }
 
@@ -2154,75 +2154,76 @@ html[lang="ar"] .contact__label {
   }
 }
 
+/* ---------- reduced motion ----------
+   Motion stays on for everyone. This block only calms it: shorter travel,
+   no scale jumps, slower ambient loops. Nothing is switched off, so the
+   page never reads as a still image. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .js [data-hero],
   .js [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
+    transform: translateY(6px);
+    transition-duration: 0.55s;
   }
 
-  .art .draw,
-  .js .art--hero .draw {
-    stroke-dashoffset: 0 !important;
-    animation: none !important;
-    transition: none !important;
+  .js [data-hero] {
+    transform: translateY(8px);
   }
 
-  .art .dot {
-    opacity: 1 !important;
-    animation: none !important;
+  .bg__grid {
+    animation-duration: 96s;
   }
 
-  .spin,
-  .bg__grid,
-  .bg__glow,
-  .avail__dot,
-  .hero__line--grad,
-  .grad {
-    animation: none !important;
+  .bg__glow--a {
+    animation-duration: 38s;
   }
 
-  .stat__mark {
-    transform: none !important;
+  .bg__glow--b {
+    animation-duration: 44s;
   }
 
-  .figure__img,
-  .figure__tint,
-  .figure__glow,
-  .figure__dot {
-    animation: none !important;
+  .bg__glow--c {
+    animation-duration: 52s;
   }
 
-  .codebg__track,
-  .codebg__glyph,
-  .term__caret {
-    animation: none !important;
+  .codebg__track {
+    animation-duration: 280s;
   }
 
   .codebg__glyph {
-    opacity: 0.24;
+    opacity: 0.22;
+    animation-duration: 32s;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
+  .figure__img {
+    animation: figBreathe 14s ease-in-out infinite;
   }
 
-  /* A colour-only drift survives: it moves nothing and stays gentle. */
   .figure__tint {
-    animation: figHue 26s linear infinite !important;
+    animation: figHue 6s ease-in-out infinite alternate;
   }
 
   .figure__glow {
-    animation: none !important;
-    opacity: 0.85 !important;
+    animation-duration: 22s;
+  }
+
+  .figure__dot {
+    animation-duration: 11s;
+  }
+
+  .spin {
+    animation-duration: 90s;
+  }
+
+  .hero__line--grad,
+  .grad {
+    animation-duration: 14s;
+  }
+
+  .stat__mark {
+    transform: none;
   }
 }
 
