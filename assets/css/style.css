@@ -1038,6 +1038,15 @@ html[lang="ar"] .hero__name {
   }
 }
 
+
+.hero__tagline {
+  margin: 0 0 0.75rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
 .hero__role {
   font-size: var(--step-1);
   font-weight: 500;
