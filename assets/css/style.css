@@ -1081,7 +1081,7 @@ html[lang="ar"] .hero__name {
 
 .hero__meta {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 1rem 1.6rem;
   margin: clamp(2rem, 3vw, 3rem) 0 0;
   padding-block-start: 1.4rem;
