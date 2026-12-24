@@ -1999,7 +1999,7 @@ html[lang="ar"] .contact__label {
 }
 
 @media (max-width: 900px) {
-  .hero__art--photo {
+  .hero__art.hero__art--photo {
     position: relative;
     inset: auto;
     grid-column: 1 / -1;
