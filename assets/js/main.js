@@ -137,7 +137,7 @@
           revealObserver.unobserve(entry.target);
         });
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
+      { rootMargin: "0px", threshold: 0.01 }
     );
     revealEls.forEach(function (el) {
       revealObserver.observe(el);
