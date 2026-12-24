@@ -191,7 +191,7 @@ svg {
   background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 72px 72px;
-  animation: gridDrift 150s linear infinite;
+  animation: gridDrift 52s linear infinite;
   will-change: transform;
 }
 
@@ -200,7 +200,7 @@ svg {
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-72px, -72px, 0);
+    transform: translate3d(-144px, -144px, 0);
   }
 }
 
@@ -218,7 +218,7 @@ svg {
   inset-block-start: -22%;
   inset-inline-end: -14%;
   background: radial-gradient(circle, var(--glow-a) 0%, transparent 62%);
-  animation: breathe 72s ease-in-out infinite alternate;
+  animation: breathe 34s ease-in-out infinite alternate;
 }
 
 .bg__glow--b {
@@ -229,7 +229,7 @@ svg {
   inset-block-end: -26%;
   inset-inline-start: -20%;
   background: radial-gradient(circle, var(--glow-b) 0%, transparent 64%);
-  animation: breathe 88s ease-in-out infinite alternate-reverse;
+  animation: breathe 42s ease-in-out infinite alternate-reverse;
 }
 
 .bg__glow--c {
@@ -240,7 +240,7 @@ svg {
   inset-block-start: 44%;
   inset-inline-end: 8%;
   background: radial-gradient(circle, var(--glow-c) 0%, transparent 66%);
-  animation: breathe 104s ease-in-out infinite alternate;
+  animation: breathe 50s ease-in-out infinite alternate;
 }
 
 @keyframes breathe {
@@ -248,7 +248,7 @@ svg {
     transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    transform: translate3d(1.8%, -2.2%, 0) scale(1.07);
+    transform: translate3d(6%, -7%, 0) scale(1.13);
   }
 }
 
@@ -2035,7 +2035,7 @@ html[lang="ar"] .contact__label {
   height: 128%;
   background: radial-gradient(42% 46% at 50% 50%, var(--glow-a) 0%, transparent 68%);
   opacity: 0.5;
-  animation: sheenDrift 168s ease-in-out infinite alternate;
+  animation: sheenDrift 62s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -2045,6 +2045,34 @@ html[lang="ar"] .contact__label {
   }
   to {
     transform: translate3d(5%, -3%, 0) scale(1.09);
+  }
+}
+
+
+/* slow rising particles */
+.bg__dot {
+  position: absolute;
+  inset-block-end: -12vh;
+  border-radius: 50%;
+  background: var(--glow-a);
+  opacity: 0.55;
+  animation: dotRise var(--d, 50s) linear infinite;
+  animation-delay: var(--dl, 0s);
+  will-change: transform;
+}
+
+@keyframes dotRise {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(22px, -122vh, 0);
+  }
+}
+
+@media (max-width: 900px) {
+  .bg__dot:nth-child(n + 5) {
+    display: none;
   }
 }
 
@@ -2275,23 +2303,27 @@ html[lang="ar"] .contact__label {
   }
 
   .bg__grid {
-    animation-duration: 220s;
-  }
-
-  .bg__glow--a {
     animation-duration: 120s;
   }
 
+  .bg__glow--a {
+    animation-duration: 90s;
+  }
+
   .bg__glow--b {
-    animation-duration: 140s;
+    animation-duration: 110s;
   }
 
   .bg__glow--c {
-    animation-duration: 160s;
+    animation-duration: 130s;
   }
 
   .bg__sheen {
-    animation-duration: 240s;
+    animation-duration: 150s;
+  }
+
+  .bg__dot {
+    animation-duration: 140s;
   }
 
   .codebg__track {
