@@ -2214,6 +2214,16 @@ html[lang="ar"] .contact__label {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+
+  /* A colour-only drift survives: it moves nothing and stays gentle. */
+  .figure__tint {
+    animation: figHue 26s linear infinite !important;
+  }
+
+  .figure__glow {
+    animation: none !important;
+    opacity: 0.85 !important;
+  }
 }
 
 @media print {
